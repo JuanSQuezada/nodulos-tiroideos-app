@@ -267,7 +267,25 @@ def show_single(img, box_xyxy):
 </div>""", unsafe_allow_html=True)
 
 
-tab1, tab2, tab3 = st.tabs(["① Dibujar el recuadro", "② Escribir coordenadas", "③ Lote con anotaciones"])
+tab0, tab1, tab2, tab3 = st.tabs(["Probar con un ejemplo", "① Dibujar el recuadro", "② Escribir coordenadas",
+                                  "③ Lote con anotaciones"])
+
+with tab0:
+    exdir = ASSETS / "ejemplos"
+    ex_csv = exdir / "anotaciones_ejemplo.csv"
+    if ex_csv.exists():
+        ex_df = pd.read_csv(ex_csv, dtype={"filename": str})
+        ex_df["etiqueta"] = ex_df["label"].map({0: "benigno", 1: "maligno"})
+        opts = {f"{r.filename} · diagnóstico real: {r.etiqueta}": r for r in ex_df.itertuples()}
+        st.caption("Cuatro ecografías del conjunto de prueba de TN5000 con la caja del nódulo anotada en el conjunto de datos.")
+        sel = st.selectbox("Ejemplo", list(opts), key="ex_sel")
+        r = opts[sel]
+        img0 = inf.read_image((exdir / r.filename).read_bytes())
+        st.image(inf.draw_box(img0, (r.xmin, r.ymin, r.xmax, r.ymax), thick=3),
+                 caption="Ecografía y caja anotada", width=min(img0.shape[1], 520))
+        if st.button("Clasificar", type="primary", key="b0"):
+            show_single(img0, (r.xmin, r.ymin, r.xmax, r.ymax))
+
 
 with tab1:
     up = st.file_uploader("Ecografía (JPG o PNG)", type=["jpg", "jpeg", "png"], key="u1")
