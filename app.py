@@ -49,7 +49,7 @@ st.markdown("""
   <div class="hero-kicker">ESPOCH · Ingeniería en Tecnologías de la Información · Proyecto DIPI-086 OPTIMUS-THY</div>
   <h1>Clasificación de nódulos tiroideos en ecografía con <span>deep learning</span></h1>
   <p class="hero-sub">Comparación experimental de ResNet50, ResNet101, ResNet152 y EfficientNetV2-S,
-  entrenadas con el mismo protocolo sobre 5,000 ecografías del conjunto TN5000 con diagnóstico confirmado por citología o histopatología.</p>
+  entrenadas con el mismo protocolo sobre 5,000 ecografías del conjunto TN5000 con diagnóstico confirmado por biopsia por aspiración con aguja fina.</p>
   <div class="hero-cta">
     <a class="btn primary" href="#clasificador">Probar el clasificador ↓</a>
     <a class="btn ghost" href="#resultados">Ver resultados</a>
