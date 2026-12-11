@@ -156,17 +156,19 @@ if rows:
         x=alt.X("Modelo:N", title=None, axis=alt.Axis(labels=False, ticks=False), sort=list(COLORS)),
         color=alt.Color("Modelo:N", scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values())),
                         legend=alt.Legend(orient="bottom", title=None)))
-    bars = base.mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
-        y=alt.Y("Valor:Q", scale=alt.Scale(domain=[0.6, 1.0]), title=None),
+    yscale = alt.Scale(domain=[0.6, 1.0], clamp=True)
+    err = base.mark_rule(strokeWidth=3, opacity=0.55).encode(
+        y=alt.Y("lo:Q", scale=yscale, title=None), y2="hi:Q")
+    pts = base.mark_circle(size=110, opacity=1).encode(
+        y=alt.Y("Valor:Q", scale=yscale, title=None),
         tooltip=["Modelo", "Métrica", alt.Tooltip("Valor:Q", format=".3f"),
                  alt.Tooltip("lo:Q", title="IC 95 % inf.", format=".3f"),
                  alt.Tooltip("hi:Q", title="IC 95 % sup.", format=".3f")])
-    err = base.mark_rule(color="#333").encode(y="lo:Q", y2="hi:Q")
-    ch = alt.layer(bars, err, data=d).properties(width=150, height=240).facet(
+    ch = alt.layer(err, pts, data=d).properties(width=190, height=260).facet(
         column=alt.Column("Métrica:N", sort=sel, title=None,
                           header=alt.Header(labelFontWeight="bold", labelFontSize=13)))
     st.altair_chart(ch, width="content")
-    st.caption("Barras: valor puntual con umbral 0.5; líneas: intervalo de confianza del 95 % por bootstrap "
+    st.caption("Puntos: valor puntual con umbral 0.5; líneas: intervalo de confianza del 95 % por bootstrap "
                "(2,000 remuestreos). Clase positiva: maligna. El eje vertical empieza en 0.6.")
 
 st.markdown("""
